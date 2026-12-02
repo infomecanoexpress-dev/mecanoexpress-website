@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Inter, Saira } from 'next/font/google'
 import { Annee } from './Annee'
+import { BarreAppel } from './BarreAppel'
 import { BoutonFlotte } from './BoutonFlotte'
 import { FormulaireRdv } from './FormulaireRdv'
 import { GuidePneus } from './GuidePneus'
@@ -57,7 +58,11 @@ export function Accueil() {
     <div className={`mx ${saira.variable} ${inter.variable}`}>
       <Roue police={saira.style.fontFamily} />
       <header>
-        <div className="alert">Pneus d’hiver obligatoires du <b>1er décembre au 15 mars</b>. On se déplace chez vous.</div>
+        <div className="alert">
+          <span className="alert-long">Pneus d’hiver obligatoires du <b>1er décembre au 15 mars</b>. On se déplace chez vous.</span>
+          {/* Au cellulaire, sur une seule ligne : l'en-tête reste collé en haut, il doit prendre peu de place. */}
+          <span className="alert-court">Pneus d’hiver obligatoires · <b>1er déc. au 15 mars</b></span>
+        </div>
         <div className="wrap nav">
           <a className="logo" href="#accueil" aria-label="Mecano Express, haut de la page"><Logo hauteur="40px" priority /></a>
           <nav aria-label="Principal"><a href="#services">Services</a><a href="#flottes">Flottes</a><a href="#secteurs">Secteurs</a><a href="#guide">Guide des pneus</a><a href="#avis">Avis</a></nav>
@@ -159,6 +164,7 @@ export function Accueil() {
         <span className="pied-liens"><Sociaux separateur={() => ' · '} /></span>
         <span>© <Annee /> Mecano Express</span>
       </div></footer>
+      <BarreAppel />
     </div>
   )
 }

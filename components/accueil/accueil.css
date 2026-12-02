@@ -240,6 +240,13 @@ body:has(.mx) {
 .mx .alert b {
   color: var(--or);
 }
+.mx .alert-court {
+  display: none;
+}
+/* La barre « Appeler / Prendre RDV » n'existe qu'au cellulaire (voir plus bas). */
+.mx .barre-appel {
+  display: none;
+}
 .mx .nav {
   display: flex;
   align-items: center;
@@ -622,8 +629,52 @@ body:has(.mx) {
   .mx .hint {
     display: none;
   }
-  .mx.sans-3d .sec {
+  /* La grande place pour la roue reste au premier écran ; ensuite la roue dépasse seulement au-dessus de chaque
+     panneau, et la page est beaucoup moins longue à faire défiler. */
+  .mx .sec:not(.mx-hero) {
+    padding-top: 24svh;
+  }
+  /* Un peu plus de place là où la 3D compte : la vue éclatée (services) et le lettrage du flanc (guide). */
+  .mx #services,
+  .mx #guide {
+    padding-top: 34svh;
+  }
+  .mx.sans-3d .sec,
+  .mx.sans-3d #services,
+  .mx.sans-3d #guide {
     padding-top: 24px;
+  }
+}
+@media (max-width: 760px) {
+  .mx .barre-appel {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 6;
+    padding: 8px 12px max(8px, env(safe-area-inset-bottom));
+    background: rgba(7, 7, 7, 0.94);
+    border-top: 1px solid var(--line);
+    transform: translateY(100%);
+    visibility: hidden;
+    transition:
+      transform 0.2s ease-out,
+      visibility 0.2s;
+  }
+  .mx .barre-appel.visible {
+    transform: none;
+    visibility: visible;
+  }
+  .mx .barre-appel .btn {
+    min-height: 48px;
+    padding: 0 22px;
+  }
+  /* Le bas du pied de page reste lisible au-dessus de la barre. */
+  .mx footer {
+    padding-bottom: calc(28px + 64px + env(safe-area-inset-bottom));
   }
 }
 @media (max-width: 600px) {
@@ -634,8 +685,34 @@ body:has(.mx) {
   .mx .tel {
     display: none;
   }
+  /* En-tête compact : il reste collé en haut, il doit prendre peu de place. */
+  html:has(.mx) {
+    scroll-padding-top: 96px;
+  }
+  .mx .alert {
+    padding: 5px 12px;
+  }
+  .mx .alert-long {
+    display: none;
+  }
+  .mx .alert-court {
+    display: inline;
+  }
+  .mx .nav {
+    min-height: 56px;
+    padding-block: 6px;
+    gap: 8px 12px;
+  }
+  .mx .logo .plaque {
+    padding: 5px 8px;
+  }
   .mx .logo .plaque img {
-    height: 30px !important;
+    height: 26px !important;
+  }
+  .mx .nav .btn {
+    min-height: 42px;
+    padding: 0 18px;
+    font-size: 15px;
   }
   .mx .ctas .btn {
     flex: 1 1 100%;
@@ -648,7 +725,8 @@ body:has(.mx) {
   html:has(.mx) {
     scroll-behavior: auto;
   }
-  .mx #gl {
+  .mx #gl,
+  .mx .barre-appel {
     transition: none;
   }
 }

@@ -38,7 +38,7 @@ export function monterRoue(canvas, { sections: secs, etiquettes: tagEls, police,
   }
 
   scene.add(new T.HemisphereLight('#dfe6f0', BG, 0.12))
-  const key = new T.SpotLight('#ffffff', 1.5, 40, 0.5, 0.85, 1); key.position.set(3.5, 7, 5.5); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0003; key.shadow.radius = 5; key.shadow.camera.near = 1; key.shadow.camera.far = 30; scene.add(key, key.target)
+  const key = new T.SpotLight('#ffffff', 1.5, 40, 0.5, 0.85, 1); key.position.set(3.5, 7, 5.5); key.castShadow = true; key.shadow.mapSize.set(big ? 2048 : 1024, big ? 2048 : 1024); // ombre plus légère au cellulaire key.shadow.bias = -0.0003; key.shadow.radius = 5; key.shadow.camera.near = 1; key.shadow.camera.far = 30; scene.add(key, key.target)
   const rimL = new T.DirectionalLight('#ffffff', 1.1); rimL.position.set(5, 4.5, -6); scene.add(rimL); const rimO = new T.DirectionalLight('#ff8c4d', 0.16); rimO.position.set(-6, 1.5, -4); scene.add(rimO)
 
   const floorM = new T.MeshStandardMaterial({ color: big ? '#0a0a0a' : '#070707', roughness: 0.95, metalness: 0, envMapIntensity: 0.06, transparent: big, opacity: big ? 0.86 : 1 })
