@@ -20,6 +20,9 @@ const LIENS = [
 ]
 
 export default function RootLayout({ children }) {
+  // L'accueil (roue 3D) a son propre en-tête, son pied de page et ses boutons d'appel : la barre du haut, le pied et
+  // la barre d'appel du reste du site ne s'y affichent pas. Les balises du <head> restent les mêmes partout.
+  const accueil = usePathname() === '/'
   return (
     <html lang="fr" className={`${sora.variable} ${azeret.variable}`}>
 <head>
@@ -32,11 +35,17 @@ export default function RootLayout({ children }) {
     <meta property="og:title" content="Mecano Express | Changement de Pneus à Domicile Montréal" />
     <meta property="og:description" content="Service mobile de changement de pneus à domicile à Montréal, Laval, Rive-Nord et Rive-Sud. Appelez 514 649-7372" />
 </head>
-      <body className="font-sans bg-graphite-900 text-encre pb-[calc(4.25rem+env(safe-area-inset-bottom))] md:pb-0">
-        <Navbar />
-        <main className="min-h-screen">{children}</main>
-        <Footer />
-        <BarreAppel />
+      <body className={`font-sans bg-graphite-900 text-encre ${accueil ? '' : 'pb-[calc(4.25rem+env(safe-area-inset-bottom))] md:pb-0'}`}>
+        {accueil ? (
+          children
+        ) : (
+          <>
+            <Navbar />
+            <main className="min-h-screen">{children}</main>
+            <Footer />
+            <BarreAppel />
+          </>
+        )}
       </body>
     </html>
   )

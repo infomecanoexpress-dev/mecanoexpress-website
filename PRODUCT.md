@@ -40,7 +40,7 @@ On se déplace chez le client, et on est rapide et ponctuel. Tous les véhicules
 ## Brand Commitments
 
 - Nom : **MecanoExpress**, aussi écrit « Mecano Express ». Logo d'origine (orange et noir) : `../logo.png`, version web `public/logo-mecanoexpress-original.png`.
-- Le ton est direct et familier, en québécois (« tes pneus », « chars »).
+- Le ton est direct et simple, en québécois, et **on vouvoie le client** (« vos pneus », « chez vous ») : décision de l'utilisateur, 2026-12-02.
 - **Direction visuelle décidée par l'utilisateur (2026-10-13) : « futuriste sobre ».** Base graphite foncé, un seul accent vif (l'orange du logo, #e0641c), typo géométrique nette (Sora), données en monospace (Azeret Mono : téléphone, dates, tailles de pneus comme 225/65R17), lignes fines, grilles discrètes, coins précis, icônes au trait. Lueur ou dégradé **seulement** sur le bouton d'action principal, texte graphite sur l'orange. Micro-animations rapides et utiles, qui respectent `prefers-reduced-motion`. Doit rester crédible pour une entreprise de mécanique.
 - **À éviter :** néon partout, dégradés violet-bleu « style IA », effets glitch, polices sci-fi, fonds animés lourds, texte peu contrasté (tout doit se lire au soleil sur un téléphone).
 - **Intensité :** le premier écran de l'accueil est « prononcé » (version 3 choisie le 2026-10-13). Le reste des pages garde un niveau plus calme, proche de la version 2.
