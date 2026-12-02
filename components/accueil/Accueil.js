@@ -143,8 +143,8 @@ export function Accueil() {
           <div className="direct">
             <a href="tel:+15146497372"><small>Téléphone</small><strong>514 649-7372</strong></a>
             <a href="mailto:info.mecanoexpress@gmail.com"><small>Courriel</small><strong>info.mecanoexpress@gmail.com</strong></a>
-            <p className="note">
-              <Sociaux separateur={(i) => (i === SOCIAUX.length - 1 ? ' et ' : ', ')} /> : @mecanoexpress_
+            <p className="note sociaux">
+              <Sociaux separateur={() => null} />
             </p>
           </div>
         </div></div></section>

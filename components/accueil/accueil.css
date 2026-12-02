@@ -553,9 +553,21 @@ body:has(.mx) {
   padding-top: 14px;
   border-top: 1px solid var(--line);
 }
-.mx .note a {
+/* Les liens des réseaux sociaux, côte à côte (pas les grandes lignes Téléphone et Courriel de .direct a). */
+.mx .direct .sociaux {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+.mx .direct .sociaux a {
+  display: inline-block;
+  padding: 0;
+  border: 0;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+.mx .direct .sociaux a:hover {
+  color: #fff;
 }
 .mx footer {
   background: #000;
